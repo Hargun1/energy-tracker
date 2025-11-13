@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚡ Decentralized Energy Hub - Rural Microgrid Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Energy Hub</span>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="nav-link active" data-view="dashboard">Dashboard</a>
+        <a href="#" class="nav-link" data-view="community">Community</a>
+        <a href="#" class="nav-link" data-view="analytics">Analytics</a>
+        <a href="#" class="nav-link" data-view="admin">Admin</a>
+      </div>
+      <div class="nav-user">
+        <div class="user-credits">
+          <span class="credits-icon">💰</span>
+          <span class="credits-value" id="userCredits">145</span>
+          <span class="credits-label">credits</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <select id="navUserSelect" class="form-control" style="width:180px;padding:6px 8px;"></select>
+          <div class="user-avatar" id="navAvatar">RS</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="view active">
+      <div class="container">
+        <h1 class="page-title">Real-time Grid Monitoring</h1>
+        
+        <!-- Hero KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card" style="background-color: var(--color-bg-3);">
+            <div class="kpi-header">
+              <span class="kpi-icon">☀️</span>
+              <span class="kpi-trend up">↑ 5%</span>
+            </div>
+            <div class="kpi-value" id="totalGeneration">28.5</div>
+            <div class="kpi-unit">kW</div>
+            <div class="kpi-label">Total Generation</div>
+          </div>
+          
+          <div class="kpi-card" style="background-color: var(--color-bg-2);">
+            <div class="kpi-header">
+              <span class="kpi-icon">🔋</span>
+              <span class="status status--success">Healthy</span>
+            </div>
+            <div class="kpi-value" id="batterySOC">68</div>
+            <div class="kpi-unit">%</div>
+            <div class="kpi-label">Battery SOC</div>
+          </div>
+          
+          <div class="kpi-card" style="background-color: var(--color-bg-1);">
+            <div class="kpi-header">
+              <span class="kpi-icon">⚡</span>
+              <span class="kpi-trend down">↓ 2%</span>
+            </div>
+            <div class="kpi-value" id="activeLoads">24.3</div>
+            <div class="kpi-unit">kW</div>
+            <div class="kpi-label">Active Loads</div>
+          </div>
+          
+          <div class="kpi-card" style="background-color: var(--color-bg-5);">
+            <div class="kpi-header">
+              <span class="kpi-icon">🪙</span>
+              <span class="kpi-trend up">↑ 12%</span>
+            </div>
+            <div class="kpi-value" id="communityCredits">2386</div>
+            <div class="kpi-unit">tokens</div>
+            <div class="kpi-label">Community Credits</div>
+          </div>
+        </div>
+
+        <!-- Power Flow Visualization -->
+        <div class="card power-flow-section">
+          <h2 class="section-title">Power Flow Visualization</h2>
+          <div class="power-flow-container">
+            <svg id="powerFlowSVG" width="100%" height="280" viewBox="0 0 800 280">
+              <!-- Solar Panel -->
+              <g id="solar-node" transform="translate(100, 80)">
+                <rect x="-40" y="-40" width="80" height="80" rx="8" fill="#4A7C59" opacity="0.2"/>
+                <text x="0" y="-50" text-anchor="middle" class="flow-label">☀️ Solar Array</text>
+                <text x="0" y="5" text-anchor="middle" class="flow-value" id="solarFlowValue">28.5 kW</text>
+              </g>
+              
+              <!-- Battery -->
+              <g id="battery-node" transform="translate(400, 80)">
+                <rect x="-50" y="-40" width="100" height="80" rx="8" fill="#FDB022" opacity="0.2"/>
+                <text x="0" y="-50" text-anchor="middle" class="flow-label">🔋 Battery Storage</text>
+                <text x="0" y="5" text-anchor="middle" class="flow-value" id="batteryFlowValue">68%</text>
+              </g>
+              
+              <!-- Loads -->
+              <g id="loads-node" transform="translate(700, 80)">
+                <rect x="-40" y="-40" width="80" height="80" rx="8" fill="#5B9BD5" opacity="0.2"/>
+                <text x="0" y="-50" text-anchor="middle" class="flow-label">🏘️ Households</text>
+                <text x="0" y="5" text-anchor="middle" class="flow-value" id="loadsFlowValue">24.3 kW</text>
+              </g>
+              
+              <!-- Flow Lines -->
+              <defs>
+                <linearGradient id="flowGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#4A7C59;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#FDB022;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="flowGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#FDB022;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#5B9BD5;stop-opacity:1" />
+                </linearGradient>
+              </defs>
+              
+              <path id="flow1" d="M 180 80 L 350 80" stroke="url(#flowGradient1)" stroke-width="6" fill="none" opacity="0.6"/>
+              <path id="flow2" d="M 450 80 L 660 80" stroke="url(#flowGradient2)" stroke-width="6" fill="none" opacity="0.6"/>
+              
+              <!-- Animated particles -->
+              <circle class="flow-particle" r="4" fill="#4A7C59">
+                <animateMotion dur="3s" repeatCount="indefinite" path="M 180 80 L 350 80"/>
+              </circle>
+              <circle class="flow-particle" r="4" fill="#FDB022">
+                <animateMotion dur="3s" repeatCount="indefinite" path="M 180 80 L 350 80" begin="1s"/>
+              </circle>
+              <circle class="flow-particle" r="4" fill="#5B9BD5">
+                <animateMotion dur="3s" repeatCount="indefinite" path="M 450 80 L 660 80"/>
+              </circle>
+              <circle class="flow-particle" r="4" fill="#5B9BD5">
+                <animateMotion dur="3s" repeatCount="indefinite" path="M 450 80 L 660 80" begin="1.5s"/>
+              </circle>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Village Map -->
+        <div class="card">
+          <h2 class="section-title">Village Map - Household Status</h2>
+          <div class="village-grid" id="villageGrid"></div>
+        </div>
+
+        <!-- Live Telemetry Timeline -->
+        <div class="card">
+          <div class="chart-header">
+            <h2 class="section-title">Live Telemetry - Last 24 Hours</h2>
+            <div class="chart-controls">
+              <button class="btn btn--sm chart-zoom-btn" data-zoom="1">1h</button>
+              <button class="btn btn--sm chart-zoom-btn" data-zoom="6">6h</button>
+              <button class="btn btn--sm chart-zoom-btn active" data-zoom="24">24h</button>
+              <button class="btn btn--sm chart-zoom-btn" data-zoom="168">7d</button>
+            </div>
+          </div>
+          <div class="charts-container">
+            <div class="chart-wrapper">
+              <canvas id="solarChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="batteryChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="loadChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Alerts -->
+        <div class="card">
+          <h2 class="section-title">Recent Alerts</h2>
+          <div class="alerts-list" id="alertsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Community View -->
+    <div id="community-view" class="view">
+      <div class="container">
+        <h1 class="page-title">Community Energy Wallet</h1>
+        
+        <div class="community-grid">
+          <!-- User Wallet -->
+          <div class="card wallet-card">
+            <h2 class="section-title">Your Wallet</h2>
+            <div class="wallet-balance">
+              <div class="balance-amount" id="walletBalance">145</div>
+              <div class="balance-label">Energy Credits</div>
+            </div>
+            <div class="wallet-qr" style="display:flex;align-items:center;gap:12px;justify-content:center;">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label for="qrHouseholdSelect" style="font-size:12px;color:var(--color-text-secondary)">Show QR for</label>
+                <select id="qrHouseholdSelect" class="form-control" style="width:160px;padding:6px 8px"></select>
+              </div>
+              <div id="walletQR" class="qr-placeholder" aria-label="Wallet QR code" style="width:120px;height:120px"></div>
+            </div>
+            <div class="wallet-info">
+              <div class="info-row">
+                <span>Owner:</span>
+                <span id="walletOwner">Rajesh Sharma</span>
+              </div>
+              <div class="info-row">
+                <span>Household:</span>
+                <span id="walletHousehold">Sharma Family</span>
+              </div>
+              <div class="info-row">
+                <span>Rank:</span>
+                <span id="walletRank">#9</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transfer Credits -->
+          <div class="card">
+            <h2 class="section-title">Transfer Credits</h2>
+            <form id="transferForm" class="transfer-form">
+              <div class="form-group">
+                <label class="form-label" for="recipientSelect">Recipient</label>
+                <select id="recipientSelect" class="form-control">
+                  <option value="">Select household...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="amountInput">Amount</label>
+                <input type="number" id="amountInput" class="form-control" placeholder="Enter credits" min="1" max="145">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="messageInput">Message (optional)</label>
+                <input type="text" id="messageInput" class="form-control" placeholder="Add a note...">
+              </div>
+              <button type="submit" class="btn btn--primary btn--full-width">Send Credits</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="card">
+          <h2 class="section-title">🏆 Community Leaderboard - Top Performers</h2>
+          <div class="leaderboard" id="leaderboardList"></div>
+        </div>
+
+        <!-- Active Challenges -->
+        <div class="card">
+          <h2 class="section-title">Active Challenges</h2>
+          <div class="challenges-grid" id="challengesGrid"></div>
+        </div>
+
+        <!-- Badges -->
+        <div class="card">
+          <h2 class="section-title">Badges &amp; Achievements</h2>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="card">
+          <h2 class="section-title">Recent Transactions</h2>
+          <div class="transactions-list" id="transactionsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics View -->
+    <div id="analytics-view" class="view">
+      <div class="container">
+        <h1 class="page-title">Predictive Analytics &amp; ML Insights</h1>
+        
+        <!-- Battery Health -->
+        <div class="card">
+          <h2 class="section-title">🔋 Battery Health Monitoring</h2>
+          <div class="battery-health-grid">
+            <div class="health-gauge">
+              <svg width="200" height="200" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="var(--color-secondary)" stroke-width="12"/>
+                <circle id="healthCircle" cx="100" cy="100" r="80" fill="none" stroke="var(--color-primary)" stroke-width="12" 
+                  stroke-dasharray="502.4" stroke-dashoffset="65.3" transform="rotate(-90 100 100)" stroke-linecap="round"/>
+                <text x="100" y="95" text-anchor="middle" class="gauge-value" id="sohValue">87</text>
+                <text x="100" y="115" text-anchor="middle" class="gauge-label">% SOH</text>
+              </svg>
+            </div>
+            <div class="health-details">
+              <div class="health-metric">
+                <span class="metric-label">State of Health:</span>
+                <span class="metric-value">87%</span>
+                <span class="status status--success">Healthy</span>
+              </div>
+              <div class="health-metric">
+                <span class="metric-label">Remaining Useful Life:</span>
+                <span class="metric-value" id="rulValue">1,247 days</span>
+              </div>
+              <div class="health-metric">
+                <span class="metric-label">Model Confidence:</span>
+                <span class="metric-value">94%</span>
+              </div>
+              <div class="health-metric">
+                <span class="metric-label">Recommendation:</span>
+                <span class="metric-value">Continue regular maintenance</span>
+              </div>
+            </div>
+            <div class="health-chart">
+              <canvas id="sohTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- ML Insights Cards -->
+        <div class="card">
+          <h2 class="section-title">🤖 AI-Powered Predictive Insights</h2>
+          <div class="insights-grid" id="insightsGrid"></div>
+        </div>
+
+        <!-- Equipment Status -->
+        <div class="card">
+          <h2 class="section-title">Equipment Status</h2>
+          <div class="equipment-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Device</th>
+                  <th>Model</th>
+                  <th>Status</th>
+                  <th>Health Score</th>
+                  <th>Last Maintenance</th>
+                  <th>Next Service</th>
+                </tr>
+              </thead>
+              <tbody id="equipmentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Performance Analytics -->
+        <div class="analytics-grid">
+          <div class="card">
+            <h2 class="section-title">Monthly Production vs Forecast</h2>
+            <canvas id="productionChart"></canvas>
+          </div>
+          <div class="card">
+            <h2 class="section-title">Efficiency Trends (6 Months)</h2>
+            <canvas id="efficiencyChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Carbon Savings -->
+        <div class="card carbon-card">
+          <h2 class="section-title">🌱 Carbon Impact</h2>
+          <div class="carbon-grid">
+            <div class="carbon-metric">
+              <div class="carbon-icon">🏭</div>
+              <div class="carbon-value" id="carbonKg">18,547</div>
+              <div class="carbon-label">kg CO₂ Offset</div>
+            </div>
+            <div class="carbon-metric">
+              <div class="carbon-icon">🌳</div>
+              <div class="carbon-value" id="carbonTrees">847</div>
+              <div class="carbon-label">Tree Equivalent</div>
+            </div>
+            <div class="carbon-metric">
+              <div class="carbon-icon">📅</div>
+              <div class="carbon-value" id="carbonMonthly">1,542</div>
+              <div class="carbon-label">Monthly Offset (kg)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin View -->
+    <div id="admin-view" class="view">
+      <div class="container">
+        <h1 class="page-title">Admin &amp; Technician Portal</h1>
+        
+        <!-- Work Orders Kanban -->
+        <div class="card">
+          <div class="kanban-header">
+            <h2 class="section-title">Work Orders</h2>
+            <button class="btn btn--primary" id="createWorkOrderBtn">+ Create Work Order</button>
+          </div>
+          <div class="kanban-board">
+            <div class="kanban-column">
+              <div class="kanban-column-header">
+                <h3>New</h3>
+                <span class="kanban-count" id="newCount">0</span>
+              </div>
+              <div class="kanban-cards" id="newCards"></div>
+            </div>
+            <div class="kanban-column">
+              <div class="kanban-column-header">
+                <h3>In Progress</h3>
+                <span class="kanban-count" id="progressCount">0</span>
+              </div>
+              <div class="kanban-cards" id="progressCards"></div>
+            </div>
+            <div class="kanban-column">
+              <div class="kanban-column-header">
+                <h3>Completed</h3>
+                <span class="kanban-count" id="completedCount">0</span>
+              </div>
+              <div class="kanban-cards" id="completedCards"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Overview Map -->
+        <div class="card">
+          <h2 class="section-title">System Overview</h2>
+          <div class="system-map">
+            <div class="map-placeholder">
+              <div class="map-marker">
+                <span class="marker-icon">📍</span>
+                <span class="marker-label">Greenfield Village Microgrid</span>
+                <span class="marker-status status--success">Operational</span>
+              </div>
+              <div class="map-info">
+                <p><strong>Location:</strong> Rajasthan, India</p>
+                <p><strong>Capacity:</strong> 50 kW</p>
+                <p><strong>Households:</strong> 12 connected</p>
+                <p><strong>Uptime:</strong> 99.2%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo Verification -->
+        <div class="card">
+          <h2 class="section-title">Photo Verification Gallery</h2>
+          <div class="photo-grid" id="photoGrid">
+            <div class="photo-item">
+              <img src="images/panel-array.svg" alt="Panel Array" class="photo-img">
+              <div class="photo-status verified">✓ Verified</div>
+              <div class="photo-meta">Clean condition</div>
+            </div>
+            <div class="photo-item">
+              <img src="images/battery-bank.svg" alt="Battery Bank" class="photo-img">
+              <div class="photo-status verified">✓ Verified</div>
+              <div class="photo-meta">Temperature OK</div>
+            </div>
+            <div class="photo-item">
+              <img src="images/inverter.svg" alt="Inverter" class="photo-img">
+              <div class="photo-status review">⚠ Review</div>
+              <div class="photo-meta">Check connections</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reports Export -->
+        <div class="card">
+          <h2 class="section-title">Export Reports</h2>
+            <div class="export-grid">
+              <button id="export-energy-csv" class="export-btn" data-report="energy-production" data-format="csv">
+                <span class="export-icon">📊</span>
+                <span class="export-label">Energy Production Report</span>
+                <span class="export-format">CSV</span>
+              </button>
+              <button id="export-carbon-pdf" class="export-btn" data-report="carbon-credits" data-format="pdf">
+                <span class="export-icon">💰</span>
+                <span class="export-label">Carbon Credits Summary</span>
+                <span class="export-format">PDF</span>
+              </button>
+              <button id="export-uptime-csv" class="export-btn" data-report="system-uptime" data-format="csv">
+                <span class="export-icon">⚡</span>
+                <span class="export-label">System Uptime Report</span>
+                <span class="export-format">CSV</span>
+              </button>
+              <button id="export-maintenance-pdf" class="export-btn" data-report="maintenance-log" data-format="pdf">
+                <span class="export-icon">🔧</span>
+                <span class="export-label">Maintenance Log</span>
+                <span class="export-format">PDF</span>
+              </button>
+            </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Household Detail Modal -->
+  <div id="householdModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Household Details</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Work Order Form Modal -->
+  <div id="workOrderModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create Work Order</h2>
+        <button class="modal-close" id="workOrderModalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="workOrderForm">
+          <div class="form-group">
+            <label class="form-label">Site</label>
+            <select class="form-control" id="woSite">
+              <option>Greenfield Village Microgrid</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Issue Description</label>
+            <textarea class="form-control" id="woIssue" rows="3" placeholder="Describe the issue..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select class="form-control" id="woPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assign to</label>
+            <select class="form-control" id="woAssigned">
+              <option value="">Unassigned</option>
+              <option value="raj">Technician Raj</option>
+              <option value="maya">Technician Maya</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full-width">Create Work Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

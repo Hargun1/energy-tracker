@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90" viewBox="0 0 120 90" role="img" aria-label="Inverter">
+  <rect width="120" height="90" rx="8" fill="#eef6ff"/>
+  <g transform="translate(20,18)" fill="#1f6feb">
+    <rect x="0" y="10" width="80" height="20" rx="4"/>
+    <circle cx="40" cy="20" r="6" fill="#ffffff"/>
+  </g>
+  <text x="60" y="80" font-family="sans-serif" font-size="9" fill="#174a9d" text-anchor="middle">Inverter</text>
+</svg>

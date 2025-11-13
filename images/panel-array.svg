@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90" viewBox="0 0 120 90" role="img" aria-label="Panel Array">
+  <rect width="120" height="90" rx="8" fill="#e6f3ea"/>
+  <g transform="translate(8,12)" fill="#4A7C59">
+    <rect x="0" y="0" width="16" height="56" rx="2"/>
+    <rect x="20" y="0" width="16" height="56" rx="2"/>
+    <rect x="40" y="0" width="16" height="56" rx="2"/>
+    <rect x="60" y="0" width="16" height="56" rx="2"/>
+    <rect x="80" y="0" width="16" height="56" rx="2"/>
+  </g>
+  <text x="60" y="80" font-family="sans-serif" font-size="9" fill="#2f5a3f" text-anchor="middle">Panel Array</text>
+</svg>
